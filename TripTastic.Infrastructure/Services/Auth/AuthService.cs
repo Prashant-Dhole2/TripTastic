@@ -52,7 +52,7 @@ public class AuthService : IAuthService
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
 
-        var customer = new Customer
+        var customer = new TripTastic.Domain.Entities.Customer
         {
             UserId = user.Id,
             DateOfBirth = request.DateOfBirth,

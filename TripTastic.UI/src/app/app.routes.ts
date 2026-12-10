@@ -9,7 +9,13 @@ export const routes: Routes = [
   },
   {
   path: 'customer/login',
+ 
+  loadComponent: () =>
+    import('./features/customer/components/customer-login/customer-login')
+      .then(m => m.CustomerLoginComponent)
+=======
   loadComponent: () => import('./features/customer/components/customer-login/customer-login').then(m => m.CustomerLoginComponent),
 
+ 
 }
 ];
