@@ -6,4 +6,5 @@ public interface IAuthService
 {
     Task<bool> RegisterCustomerAsync(
         RegisterCustomerRequest request);
+    Task<LoginResponse?> LoginAsync(LoginRequest request);
 }

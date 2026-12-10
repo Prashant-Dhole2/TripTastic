@@ -15,6 +15,8 @@ using TripTastic.Infrastructure.Services.Driver;
 using TripTastic.Infrastructure.Services.Payment;
 using TripTastic.Infrastructure.Services.Review;
 using TripTastic.Infrastructure.Services.Vehicle;
+using Microsoft.AspNetCore.Identity;
+using TripTastic.Domain.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +32,7 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 
 builder.Services.AddTripTasticCors();
@@ -56,3 +59,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
