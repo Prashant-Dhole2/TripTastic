@@ -27,7 +27,7 @@ export interface UpdateCustomerProfile {
 export class CustomerProfileService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'https://localhost:7221/api/Customer';
+  private apiUrl = 'https://localhost:7028/api/Customer';
 
   getProfile(userId: number): Observable<CustomerProfile> {
     return this.http.get<CustomerProfile>(
