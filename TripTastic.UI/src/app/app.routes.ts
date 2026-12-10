@@ -4,7 +4,13 @@ import { CustomerRegister } from './features/customer/components/customer-regist
 
 export const routes: Routes = [
   {
-    path: '',
+    path: 'customer/register',
     component: CustomerRegister,
   },
+  {
+  path: 'customer/login',
+  loadComponent: () =>
+    import('./features/customer/components/customer-login/customer-login')
+      .then(m => m.CustomerLoginComponent)
+}
 ];
