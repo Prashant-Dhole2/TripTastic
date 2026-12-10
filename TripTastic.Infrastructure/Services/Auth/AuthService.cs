@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using TripTastic.Application.DTOs.Auth;
 using TripTastic.Application.Interfaces.Auth;
 using TripTastic.Domain.Entities;
@@ -9,12 +11,17 @@ namespace TripTastic.Infrastructure.Services.Auth;
 public class AuthService : IAuthService
 {
     private readonly ApplicationDbContext _context;
+    private readonly IPasswordHasher<User> _passwordHasher;
 
-    public AuthService(ApplicationDbContext context)
+    public AuthService(
+        ApplicationDbContext context,
+        IPasswordHasher<User> passwordHasher)
     {
         _context = context;
+        _passwordHasher = passwordHasher;
     }
 
+    // Customer Registration
     public async Task<bool> RegisterCustomerAsync(
         RegisterCustomerRequest request)
     {
@@ -32,17 +39,17 @@ public class AuthService : IAuthService
             LastName = request.LastName,
             Email = request.Email,
             PhoneNumber = request.PhoneNumber,
-
-            // Temporary for our basic registration flow.
-            // Password hashing will be added in the authentication phase.
-            PasswordHash = request.Password,
-
             Role = "CUSTOMER",
             IsActive = true
         };
 
-        _context.Users.Add(user);
+        // Hash password before saving
+        user.PasswordHash = _passwordHasher.HashPassword(
+            user,
+            request.Password
+        );
 
+        _context.Users.Add(user);
         await _context.SaveChangesAsync();
 
         var customer = new TripTastic.Domain.Entities.Customer
@@ -53,9 +60,54 @@ public class AuthService : IAuthService
         };
 
         _context.Customers.Add(customer);
-
         await _context.SaveChangesAsync();
 
         return true;
+    }
+
+    // Customer Login
+    public async Task<LoginResponse?> LoginAsync(
+        LoginRequest request)
+    {
+        var user = await _context.Users
+            .FirstOrDefaultAsync(x => x.Email == request.Email);
+
+        if (user == null || !user.IsActive)
+        {
+            return null;
+        }
+
+        // Verify password
+        var passwordResult = _passwordHasher.VerifyHashedPassword(
+            user,
+            user.PasswordHash,
+            request.Password
+        );
+
+        if (passwordResult == PasswordVerificationResult.Failed)
+        {
+            return null;
+        }
+
+        // Update hash if the hashing algorithm requires it
+        if (passwordResult == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = _passwordHasher.HashPassword(
+                user,
+                request.Password
+            );
+
+            await _context.SaveChangesAsync();
+        }
+
+        // Return login response
+        return new LoginResponse
+        {
+            UserId = user.Id,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Email = user.Email,
+            Role = user.Role
+        };
     }
 }

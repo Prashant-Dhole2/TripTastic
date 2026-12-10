@@ -15,10 +15,10 @@ using TripTastic.Infrastructure.Services.Driver;
 using TripTastic.Infrastructure.Services.Payment;
 using TripTastic.Infrastructure.Services.Review;
 using TripTastic.Infrastructure.Services.Vehicle;
+  TT-026-–-Customer-Profile-Management
 using TripTastic.Application.Interfaces.Customer;
 using TripTastic.Infrastructure.Services.Customer;
-
-
+ 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -33,7 +33,11 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+ 
 builder.Services.AddScoped<ICustomerService, CustomerService>();
+ 
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+ 
 
 
 builder.Services.AddTripTasticCors();
@@ -60,3 +64,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
