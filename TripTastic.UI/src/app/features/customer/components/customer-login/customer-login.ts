@@ -2,9 +2,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
- 
-import { CustomerLoginService } from '../../services/customer-login.service';
 
+import { CustomerLoginService } from '../../services/customer-login.service';
 
 @Component({
   selector: 'app-customer-login',
@@ -25,6 +24,7 @@ export class CustomerLoginComponent {
   isLoading = signal(false);
 
   onLogin(): void {
+
     this.errorMessage.set('');
 
     if (!this.email || !this.password) {
@@ -38,15 +38,27 @@ export class CustomerLoginComponent {
       email: this.email,
       password: this.password
     }).subscribe({
+
+      // Login successful
       next: (response) => {
+
         this.isLoading.set(false);
+
+        // Store customer details temporarily
+        sessionStorage.setItem(
+          'customer',
+          JSON.stringify(response)
+        );
 
         console.log('Login successful:', response);
 
-        // Temporary navigation after successful login.
-        this.router.navigate(['/']);
+        // Navigate to Customer Profile
+        this.router.navigate(['/customer/profile']);
       },
+
+      // Login failed
       error: (error) => {
+
         this.isLoading.set(false);
 
         this.errorMessage.set(
@@ -54,7 +66,9 @@ export class CustomerLoginComponent {
             ? 'Invalid email or password.'
             : 'Something went wrong. Please try again.'
         );
+
       }
+
     });
   }
 }
