@@ -187,27 +187,37 @@ public class BookingService : IBookingService
     }
 
     public async Task<List<CustomerBookingHistoryResponse>>
-    GetCustomerBookingHistoryAsync(int customerId)
-{
-    var bookings = await _context.Bookings
-        .Where(b => b.CustomerId == customerId)
-        .OrderByDescending(b => b.CreatedAt)
-        .Select(b => new CustomerBookingHistoryResponse
-        {
-            BookingId = b.Id,
-            DriverId = b.DriverId,
-            VehicleId = b.VehicleId,
-            PickupLocation = b.PickupLocation,
-            DropLocation = b.DropLocation,
-            TravelDate = b.TravelDate,
-            NumberOfPassengers = b.NumberOfPassengers,
-            Status = b.Status,
-            CreatedAt = b.CreatedAt
-        })
-        .ToListAsync();
+     GetCustomerBookingHistoryByUserIdAsync(int userId)
+    {
+        var customerId = await _context.Customers
+            .Where(c => c.UserId == userId)
+            .Select(c => c.Id)
+            .FirstOrDefaultAsync();
 
-    return bookings;
-}
+        if (customerId == 0)
+        {
+            return new List<CustomerBookingHistoryResponse>();
+        }
+
+        var bookings = await _context.Bookings
+            .Where(b => b.CustomerId == customerId)
+            .OrderByDescending(b => b.CreatedAt)
+            .Select(b => new CustomerBookingHistoryResponse
+            {
+                BookingId = b.Id,
+                DriverId = b.DriverId,
+                VehicleId = b.VehicleId,
+                PickupLocation = b.PickupLocation,
+                DropLocation = b.DropLocation,
+                TravelDate = b.TravelDate,
+                NumberOfPassengers = b.NumberOfPassengers,
+                Status = b.Status,
+                CreatedAt = b.CreatedAt
+            })
+            .ToListAsync();
+
+        return bookings;
+    }
 
     public async Task<List<DriverTripHistoryResponse>>
     GetDriverTripHistoryAsync(int driverId)

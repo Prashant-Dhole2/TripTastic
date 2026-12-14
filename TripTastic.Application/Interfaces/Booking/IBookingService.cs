@@ -23,8 +23,7 @@ public interface IBookingService
     CompleteBookingRequest request);
 
     Task<List<CustomerBookingHistoryResponse>>
-    GetCustomerBookingHistoryAsync(int customerId);
-
+     GetCustomerBookingHistoryByUserIdAsync(int userId);
 
     Task<List<DriverTripHistoryResponse>>
     GetDriverTripHistoryAsync(int driverId);

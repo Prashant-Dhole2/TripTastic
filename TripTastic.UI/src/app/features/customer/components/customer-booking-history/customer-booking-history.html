@@ -1,0 +1,113 @@
+
+<div class="booking-page">
+
+  <header class="header">
+  <div class="brand">
+    <h2>TripTastic</h2>
+    <span>Customer Portal</span>
+  </div>
+
+  <nav class="header-actions">
+    <a routerLink="/customer/dashboard" class="nav-btn">
+      Dashboard
+    </a>
+
+    <a routerLink="/customer/profile" class="nav-btn">
+      My Profile
+    </a>
+
+    <a routerLink="/customer/bookings" class="nav-btn active">
+      My Bookings
+    </a>
+
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </nav>
+</header>
+
+  <main class="content">
+
+    <h1>My Booking History</h1>
+    <p class="subtitle">View all your previous and current bookings.</p>
+
+    @if (isLoading()) {
+      <div class="message">Loading your bookings...</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+
+    @if (!isLoading() && !errorMessage()) {
+
+      @if (bookings().length === 0) {
+        <div class="empty">
+          <h3>No bookings found</h3>
+          <p>You haven't made any bookings yet.</p>
+        </div>
+      } @else {
+
+        <div class="booking-list">
+
+          @for (booking of bookings(); track booking.bookingId) {
+
+            <div class="booking-card">
+
+              <div class="booking-top">
+                <h3>Booking #{{ booking.bookingId }}</h3>
+                <span class="status">
+                  {{ booking.status }}
+                </span>
+              </div>
+
+              <div class="locations">
+                <div>
+                  <small>Pickup Location</small>
+                  <p>{{ booking.pickupLocation }}</p>
+                </div>
+
+                <div>
+                  <small>Drop Location</small>
+                  <p>{{ booking.dropLocation }}</p>
+                </div>
+              </div>
+
+              <div class="details">
+                <p>
+                  <strong>Travel Date:</strong>
+                  {{ booking.travelDate | date:'mediumDate' }}
+                </p>
+
+                <p>
+                  <strong>Passengers:</strong>
+                  {{ booking.numberOfPassengers }}
+                </p>
+
+                <p>
+                  <strong>Driver ID:</strong>
+                  {{ booking.driverId }}
+                </p>
+
+                <p>
+                  <strong>Vehicle ID:</strong>
+                  {{ booking.vehicleId }}
+                </p>
+
+                <p>
+                  <strong>Created:</strong>
+                  {{ booking.createdAt | date:'mediumDate' }}
+                </p>
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+      }
+
+    }
+
+  </main>
+</div>

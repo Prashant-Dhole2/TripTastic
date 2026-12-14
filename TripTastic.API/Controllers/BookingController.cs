@@ -129,12 +129,12 @@ public class BookingController : ControllerBase
         });
     }
 
-    [HttpGet("customer/{customerId}/history")]
+    [HttpGet("customer/user/{userId}/history")]
     public async Task<IActionResult> GetCustomerBookingHistory(
-    int customerId)
+     int userId)
     {
         var bookings = await _bookingService
-            .GetCustomerBookingHistoryAsync(customerId);
+            .GetCustomerBookingHistoryByUserIdAsync(userId);
 
         return Ok(bookings);
     }
