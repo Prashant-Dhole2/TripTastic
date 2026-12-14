@@ -2,15 +2,29 @@
 <div class="dashboard">
 
   <header class="dashboard-header">
-    <div>
-      <h2>TripTastic</h2>
-      <p>Customer Dashboard</p>
-    </div>
+  <div class="brand">
+    <h2>TripTastic</h2>
+    <p>Customer Dashboard</p>
+  </div>
+
+  <nav class="dashboard-nav">
+    <a routerLink="/customer/dashboard" class="nav-btn active">
+      Dashboard
+    </a>
+
+    <a routerLink="/customer/profile" class="nav-btn">
+      My Profile
+    </a>
+
+    <a routerLink="/customer/bookings" class="nav-btn">
+      My Bookings
+    </a>
 
     <button class="logout-btn" (click)="logout()">
       Logout
     </button>
-  </header>
+  </nav>
+</header>
 
   @if (customer(); as user) {
     <section class="welcome-section">
