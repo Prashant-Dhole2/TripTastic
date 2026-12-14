@@ -53,7 +53,7 @@ export class CustomerLoginComponent {
         console.log('Login successful:', response);
 
         // Navigate to Customer Profile
-        this.router.navigate(['/customer/profile']);
+       this.router.navigate(['/customer/dashboard']);
       },
 
       // Login failed
