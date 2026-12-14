@@ -19,5 +19,11 @@ export const routes: Routes = [
   loadComponent: () =>
     import('./features/customer/components/customer-profile/customer-profile')
       .then(m => m.CustomerProfileComponent)
+},
+{
+  path: 'customer/dashboard',
+  loadComponent: () =>
+    import('./features/customer/components/customer-dashboard/customer-dashboard')
+      .then(m => m.CustomerDashboard)
 }
 ];

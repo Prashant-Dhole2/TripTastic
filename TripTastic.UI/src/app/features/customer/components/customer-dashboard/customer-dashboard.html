@@ -1,0 +1,57 @@
+
+<div class="dashboard">
+
+  <header class="dashboard-header">
+    <div>
+      <h2>TripTastic</h2>
+      <p>Customer Dashboard</p>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </header>
+
+  @if (customer(); as user) {
+    <section class="welcome-section">
+      <h1>Welcome, {{ user.firstName }} {{ user.lastName }}!</h1>
+      <p>Manage your trips and bookings from one place.</p>
+    </section>
+
+    <section class="profile-card">
+      <h3>Customer Information</h3>
+
+      <p><strong>Name:</strong> {{ user.firstName }} {{ user.lastName }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Customer ID:</strong> {{ user.userId }}</p>
+      <p><strong>Role:</strong> {{ user.role }}</p>
+
+      <a routerLink="/customer/profile" class="profile-btn">
+        View / Update Profile
+      </a>
+    </section>
+
+    <section class="dashboard-cards">
+      <div class="card">
+        <h3>Total Bookings</h3>
+        <p>--</p>
+      </div>
+
+      <div class="card">
+        <h3>Pending Bookings</h3>
+        <p>--</p>
+      </div>
+
+      <div class="card">
+        <h3>Completed Bookings</h3>
+        <p>--</p>
+      </div>
+    </section>
+
+    <section class="recent-bookings">
+      <h3>Recent Bookings</h3>
+      <p>Your booking history will appear here.</p>
+    </section>
+  }
+
+</div>
